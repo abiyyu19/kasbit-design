@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kasbit — Dompet & Kantong</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/shared.css">
+  <style>
+    .wallet-top-bar {
+      padding: var(--space-4) var(--space-4) var(--space-2);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+    }
+
+    .add-kantong-btn {
+      height: 36px;
+      padding: 0 var(--space-3);
+      border-radius: var(--radius-full);
+      background: var(--brand-70);
+      color: var(--white);
+      border: none;
+      font-size: var(--text-xs);
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .add-kantong-btn:hover {
+      background: var(--brand-80);
+    }
+
+    .total-card {
+      background: var(--white);
+      border: 2px solid var(--grey-20);
+      border-radius: var(--radius-lg);
+      padding: var(--space-4);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-1);
+    }
+
+    .jago-card {
+      background: var(--white);
+      border: 2px solid var(--brand-30);
+      border-radius: var(--radius-lg);
+      padding: var(--space-4);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+
+    .jago-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-2);
+      cursor: pointer;
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: var(--radius-full);
+      flex-shrink: 0;
+    }
+
+    .subpocket-box {
+      background: var(--grey-10);
+      border-radius: var(--radius-ml);
+      padding: var(--space-3);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-2);
+      cursor: pointer;
+    }
+
+    .subpocket-box:hover {
+      background: var(--grey-20);
+    }
+
+    .subpocket-left {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-1);
+    }
+
+    .wallet-single-card {
+      background: var(--white);
+      border: 2px solid var(--grey-20);
+      border-radius: var(--radius-lg);
+      padding: var(--space-4);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-3);
+      cursor: pointer;
+    }
+
+    .wallet-single-card:hover {
+      border-color: var(--brand-30);
+    }
+
+    .wallet-single-left {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+
+    .wallet-name-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+    }
+
+    /* Bottom Sheet */
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(19, 18, 20, 0.48);
+      z-index: 40;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .sheet-backdrop.open {
+      display: flex;
+    }
+
+    .sheet-panel {
+      width: 100%;
+      max-width: 400px;
+      background: var(--white);
+      border-top-left-radius: var(--radius-lg);
+      border-top-right-radius: var(--radius-lg);
+      padding: var(--space-4);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+      max-height: 80vh;
+      overflow-y: auto;
+    }
+
+    .sheet-handle {
+      width: 40px;
+      height: 4px;
+      border-radius: var(--radius-full);
+      background: var(--grey-30);
+      margin: 0 auto;
+    }
+
+    .mutasi-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: var(--space-3) 0;
+      border-bottom: 2px solid var(--grey-10);
+    }
+
+    .nav-emoji {
+      font-size: var(--text-lg);
+      line-height: 1;
+    }
+  </style>
+</head>
+<body>
+  <div class="mobile-viewport">
+    <div class="app-shell">
+      <header class="wallet-top-bar">
+        <h1 class="text-headline-lg">Dompet & Kantong</h1>
+        <button type="button" class="add-kantong-btn" onclick="showToast('Form Tambah Kantong baru dibuka')">
+          + Tambah Kantong
+        </button>
+      </header>
+
+      <main class="app-content" style="padding-top: var(--space-2);">
+        <!-- Total Saldo -->
+        <section class="total-card">
+          <span class="text-body-sm">Total Saldo Seluruh Rekening</span>
+          <div id="totalBalance" class="amount-lg tabular" data-amount="Rp 18.450.000" style="cursor: pointer;" title="Ketuk untuk sembunyikan saldo">
+            Rp 18.450.000
+          </div>
+        </section>
+
+        <!-- Bank Jago (3 Kantong) -->
+        <section class="jago-card">
+          <div class="jago-header" onclick="toggleJago()">
+            <div class="wallet-name-row">
+              <span class="dot" style="background: var(--yellow-70);"></span>
+              <span class="text-title-lg">Bank Jago (3 Kantong)</span>
+            </div>
+            <span class="amount-sm tabular" style="color: var(--brand-70);" data-amount="Rp 13.550.000">Rp 13.550.000</span>
+          </div>
+
+          <div id="jagoSubList" style="display: flex; flex-direction: column; gap: var(--space-2);">
+            <div class="subpocket-box" onclick="openDetail('Bank Jago • Operasional', 'Jago Utama', 'Rp 1.250.000')">
+              <div class="subpocket-left">
+                <span class="text-title-md">Jago Utama</span>
+                <span class="text-body-sm" style="padding-left: var(--space-2);">Operasional</span>
+              </div>
+              <span class="text-title-md tabular" data-amount="Rp 1.250.000">Rp 1.250.000</span>
+            </div>
+
+            <div class="subpocket-box" onclick="openDetail('Bank Jago • Wedding Goal', 'Jago Tabungan Nikah', 'Rp 12.000.000')">
+              <div class="subpocket-left">
+                <span class="text-title-md">Jago Tabungan Nikah</span>
+                <span class="badge badge-blue" style="width: fit-content;">💍 Wedding Goal</span>
+              </div>
+              <span class="text-title-md tabular" data-amount="Rp 12.000.000">Rp 12.000.000</span>
+            </div>
+
+            <div class="subpocket-box" onclick="openDetail('Bank Jago • Sekunder', 'Jago Entertain', 'Rp 300.000')">
+              <div class="subpocket-left">
+                <span class="text-title-md">Jago Entertain</span>
+                <span class="badge badge-brand" style="width: fit-content;">Sekunder</span>
+              </div>
+              <span class="text-title-md tabular" data-amount="Rp 300.000">Rp 300.000</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- BCA -->
+        <article class="wallet-single-card" onclick="openDetail('Gaji & Tagihan Utama', 'BCA', 'Rp 2.450.000')">
+          <div class="wallet-single-left">
+            <div class="wallet-name-row">
+              <span class="dot" style="background: var(--blue-80);"></span>
+              <span class="text-title-lg">BCA</span>
+            </div>
+            <span class="badge badge-brand" style="width: fit-content;">Gaji & Tagihan Utama</span>
+          </div>
+          <span class="text-title-lg tabular" data-amount="Rp 2.450.000">Rp 2.450.000</span>
+        </article>
+
+        <!-- Mandiri -->
+        <article class="wallet-single-card" onclick="openDetail('e-Money & Admin', 'Mandiri', 'Rp 450.000')">
+          <div class="wallet-single-left">
+            <div class="wallet-name-row">
+              <span class="dot" style="background: var(--yellow-60);"></span>
+              <span class="text-title-lg">Mandiri</span>
+            </div>
+            <span class="badge badge-grey" style="width: fit-content;">e-Money & Admin</span>
+          </div>
+          <span class="text-title-lg tabular" data-amount="Rp 450.000">Rp 450.000</span>
+        </article>
+
+        <!-- BNI (Talangan) -->
+        <article class="wallet-single-card" onclick="openDetail('Perlu Ganti Bulan Depan', 'BNI (Talangan)', '-Rp 656.000')">
+          <div class="wallet-single-left">
+            <div class="wallet-name-row">
+              <span class="dot" style="background: var(--yellow-70);"></span>
+              <span class="text-title-lg">BNI (Talangan)</span>
+            </div>
+            <span class="badge badge-yellow" style="width: fit-content;">Perlu Ganti Bulan Depan</span>
+          </div>
+          <span class="text-title-lg tabular" style="color: var(--yellow-90);" data-amount="-Rp 656.000">-Rp 656.000</span>
+        </article>
+
+        <!-- Superbank & Cash -->
+        <article class="wallet-single-card" onclick="openDetail('Tabungan & Tunai', 'Superbank & Cash', 'Rp 1.600.000')">
+          <div class="wallet-single-left">
+            <div class="wallet-name-row">
+              <span class="dot" style="background: var(--green-60);"></span>
+              <span class="text-title-lg">Superbank & Cash</span>
+            </div>
+            <span class="badge badge-green" style="width: fit-content;">Tabungan & Tunai</span>
+          </div>
+          <span class="text-title-lg tabular" data-amount="Rp 1.600.000">Rp 1.600.000</span>
+        </article>
+      </main>
+
+      <!-- Bottom Navigation (Figma Match) -->
+      <nav class="bottom-nav" aria-label="Navigasi utama">
+        <a href="01_dashboard.html" class="nav-item">
+          <span class="nav-emoji">🏠</span>
+          <span>Home</span>
+        </a>
+        <a href="02_wallets.html" class="nav-item active">
+          <span class="nav-emoji">💳</span>
+          <span>Wallets</span>
+        </a>
+        <div class="nav-fab-wrap">
+          <a href="03_quick_add.html" class="nav-fab" aria-label="Catat transaksi cepat">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+          </a>
+        </div>
+        <button type="button" class="nav-item disabled" style="background: none; border: none;" onclick="showToast('Layar Tracker Cicilan masuk tahap berikutnya')">
+          <span class="nav-emoji">📅</span>
+          <span>Cicilan</span>
+        </button>
+        <button type="button" class="nav-item disabled" style="background: none; border: none;" onclick="showToast('Layar Wedding Plan masuk tahap berikutnya')">
+          <span class="nav-emoji">💍</span>
+          <span>Nikah</span>
+        </button>
+      </nav>
+
+      <!-- Detail Kantong Bottom Sheet -->
+      <div id="detailSheet" class="sheet-backdrop">
+        <div class="sheet-panel">
+          <div class="sheet-handle"></div>
+          <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+            <div>
+              <div id="sheetSubtitle" class="text-body-sm">Detail Kantong</div>
+              <h2 id="sheetTitle" class="text-headline-md">Jago Utama</h2>
+            </div>
+            <button type="button" class="icon-btn" onclick="closeSheet()">✕</button>
+          </div>
+
+          <div class="card-soft" style="display: flex; justify-content: space-between; align-items: center;">
+            <span class="text-body-md">Saldo Saat Ini</span>
+            <span id="sheetBalance" class="amount-md tabular">Rp 1.250.000</span>
+          </div>
+
+          <div>
+            <div class="text-title-md" style="margin-bottom: var(--space-2);">Mutasi Terakhir</div>
+            <div id="sheetMutasi"></div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2);">
+            <button type="button" class="btn btn-outline" onclick="closeSheet(); showToast('Fitur Pindah Saldo antar kantong')">Pindah Saldo</button>
+            <a href="03_quick_add.html" class="btn btn-primary">Catat Transaksi</a>
+          </div>
+        </div>
+      </div>
+
+      <div id="toast" class="toast"></div>
+    </div>
+  </div>
+
+  <script>
+    let jagoExpanded = true;
+    let isHidden = false;
+
+    function toggleJago() {
+      jagoExpanded = !jagoExpanded;
+      document.getElementById('jagoSubList').style.display = jagoExpanded ? 'flex' : 'none';
+    }
+
+    document.getElementById('totalBalance').addEventListener('click', () => {
+      isHidden = !isHidden;
+      document.querySelectorAll('[data-amount]').forEach((el) => {
+        el.textContent = isHidden ? 'Rp ••••••' : el.getAttribute('data-amount');
+      });
+      showToast(isHidden ? 'Saldo disembunyikan' : 'Saldo ditampilkan');
+    });
+
+    function openDetail(subtitle, title, balance) {
+      document.getElementById('sheetSubtitle').textContent = subtitle;
+      document.getElementById('sheetTitle').textContent = title;
+      document.getElementById('sheetBalance').textContent = isHidden ? 'Rp ••••••' : balance;
+      document.getElementById('sheetMutasi').innerHTML = `
+        <div class="mutasi-row">
+          <div>
+            <div class="text-title-sm">Seirockya Ramen</div>
+            <div class="text-body-sm">Makan • Lunas</div>
+          </div>
+          <span class="number-md tabular" style="color: var(--red-60);">-Rp 511.500</span>
+        </div>
+        <div class="mutasi-row">
+          <div>
+            <div class="text-title-sm">Alokasi Siklus Desember</div>
+            <div class="text-body-sm">25 Nov • Otomatis</div>
+          </div>
+          <span class="number-md tabular" style="color: var(--green-80);">+Rp 2.500.000</span>
+        </div>
+      `;
+      document.getElementById('detailSheet').classList.add('open');
+    }
+
+    function closeSheet() {
+      document.getElementById('detailSheet').classList.remove('open');
+    }
+
+    document.getElementById('detailSheet').addEventListener('click', (e) => {
+      if (e.target.id === 'detailSheet') closeSheet();
+    });
+
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2400);
+    }
+  </script>
+</body>
+</html>

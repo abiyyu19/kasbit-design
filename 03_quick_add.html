@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kasbit — Catat Pengeluaran</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/shared.css">
+  <style>
+    .backdrop-context {
+      min-height: 100vh;
+      background: var(--grey-90);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    .backdrop-tap-area {
+      flex: 1;
+      min-height: 96px;
+      display: block;
+    }
+
+    .bottom-sheet {
+      background: var(--white);
+      border-top-left-radius: var(--radius-xl);
+      border-top-right-radius: var(--radius-xl);
+      padding: var(--space-3) var(--space-4) var(--space-6);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+    }
+
+    .sheet-handle {
+      width: 48px;
+      height: 4px;
+      border-radius: var(--radius-full);
+      background: var(--grey-30);
+      margin: 0 auto;
+    }
+
+    .sheet-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-2);
+    }
+
+    .reset-btn {
+      background: none;
+      border: none;
+      color: var(--grey-60);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .nominal-box {
+      background: var(--brand-10);
+      border-radius: var(--radius-ml);
+      padding: var(--space-3) var(--space-4);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-1);
+    }
+
+    .nominal-input-row {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-2);
+    }
+
+    .nominal-prefix {
+      font-size: var(--text-2xl);
+      font-weight: 700;
+      color: var(--brand-70);
+    }
+
+    .nominal-input {
+      width: 100%;
+      border: none;
+      background: transparent;
+      font-size: var(--text-2xl);
+      font-weight: 700;
+      color: var(--brand-70);
+      outline: none;
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum" 1;
+    }
+
+    .note-box {
+      background: var(--grey-10);
+      border: 2px solid var(--grey-20);
+      border-radius: var(--radius-ml);
+      padding: var(--space-3) var(--space-4);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-1);
+    }
+
+    .note-input {
+      width: 100%;
+      border: none;
+      background: transparent;
+      font-size: var(--text-md);
+      font-weight: 600;
+      color: var(--grey-100);
+      outline: none;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+
+    .cat-chip {
+      height: 36px;
+      padding: 0 var(--space-4);
+      border-radius: var(--radius-full);
+      border: none;
+      background: var(--grey-10);
+      color: var(--grey-80);
+      font-size: var(--text-xs);
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .cat-chip.active {
+      background: var(--brand-70);
+      color: var(--white);
+    }
+
+    .wallet-select-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2);
+      padding: var(--space-3) var(--space-4);
+      border-radius: var(--radius-ml);
+      border: 2px solid var(--brand-60);
+      background: var(--white);
+    }
+
+    .wallet-select-left {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: var(--radius-full);
+      flex-shrink: 0;
+    }
+
+    .wallet-native-select {
+      border: none;
+      background: transparent;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--grey-100);
+      outline: none;
+      cursor: pointer;
+    }
+
+    .split-panel {
+      background: var(--brand-10);
+      border: 2px solid var(--brand-20);
+      border-radius: var(--radius-ml);
+      padding: var(--space-3);
+      display: none;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+
+    .split-panel.open {
+      display: flex;
+    }
+
+    .split-input {
+      width: 100%;
+      height: 40px;
+      padding: 0 var(--space-3);
+      border-radius: var(--radius-md);
+      border: 2px solid var(--brand-30);
+      background: var(--white);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--grey-100);
+      outline: none;
+    }
+
+    .status-row {
+      display: flex;
+      gap: var(--space-2);
+    }
+
+    .status-btn {
+      height: 36px;
+      padding: 0 var(--space-4);
+      border-radius: var(--radius-full);
+      border: none;
+      background: var(--grey-10);
+      color: var(--grey-70);
+      font-size: var(--text-xs);
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .status-btn.active[data-status="Lunas"] {
+      background: var(--green-10);
+      color: var(--green-90);
+    }
+
+    .status-btn.active[data-status="Sebagian"] {
+      background: var(--yellow-10);
+      color: var(--yellow-90);
+    }
+
+    .status-btn.active[data-status="Belom"] {
+      background: var(--red-10);
+      color: var(--red-80);
+    }
+
+    .talangan-card {
+      background: var(--yellow-10);
+      border: 2px solid var(--yellow-30);
+      border-radius: var(--radius-ml);
+      padding: var(--space-3) var(--space-4);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+
+    .talangan-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-2);
+    }
+
+    .talangan-pill-btn {
+      height: 28px;
+      padding: 0 var(--space-3);
+      border-radius: var(--radius-full);
+      border: none;
+      background: var(--white);
+      color: var(--grey-80);
+      font-size: var(--text-xs);
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .talangan-pill-btn.on {
+      background: var(--yellow-70);
+      color: var(--white);
+    }
+
+    .cta-save {
+      width: 100%;
+      height: 48px;
+      border-radius: var(--radius-ml);
+      background: var(--brand-70);
+      color: var(--white);
+      border: none;
+      font-size: var(--text-md);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .cta-save:hover {
+      background: var(--brand-80);
+    }
+  </style>
+</head>
+<body>
+  <div class="mobile-viewport">
+    <div class="app-shell">
+      <div class="backdrop-context">
+        <!-- Tap dimmed area to return to Dashboard -->
+        <a href="01_dashboard.html" class="backdrop-tap-area" aria-label="Tutup dan kembali ke Dashboard"></a>
+
+        <!-- Bottom Sheet -->
+        <section class="bottom-sheet" aria-label="Catat Pengeluaran">
+          <div class="sheet-handle"></div>
+
+          <div class="sheet-header">
+            <h1 class="text-headline-md">Catat Pengeluaran</h1>
+            <button id="resetBtn" type="button" class="reset-btn">Reset</button>
+          </div>
+
+          <!-- Nominal Box -->
+          <div class="nominal-box">
+            <span class="text-label-md" style="color: var(--brand-70);">Nominal</span>
+            <div class="nominal-input-row">
+              <span class="nominal-prefix">Rp</span>
+              <input id="amountInput" class="nominal-input" type="text" inputmode="numeric" value="45.000" aria-label="Nominal">
+            </div>
+          </div>
+
+          <!-- Catatan Pengeluaran -->
+          <div class="note-box">
+            <span class="text-body-sm">Catatan Pengeluaran</span>
+            <input id="noteInput" class="note-input" type="text" value="Ketoprak + Es Teh Manis" placeholder="Contoh: Ketoprak + Es Teh Manis">
+          </div>
+
+          <!-- Kategori -->
+          <div class="field-group">
+            <label class="text-title-md">Kategori</label>
+            <div class="chip-row" id="categoryChips">
+              <button type="button" class="cat-chip active" data-cat="Makan">Makan ✓</button>
+              <button type="button" class="cat-chip" data-cat="Jajan">Jajan</button>
+              <button type="button" class="cat-chip" data-cat="Ngopi">Ngopi</button>
+              <button type="button" class="cat-chip" data-cat="Transport">Transport</button>
+            </div>
+          </div>
+
+          <!-- Sumber Kantong -->
+          <div class="field-group">
+            <div class="section-header">
+              <label class="text-title-md">Sumber Kantong</label>
+              <button id="splitToggleBtn" type="button" class="section-link" style="background: none; border: none; cursor: pointer;">
+                + Split 2 Kantong
+              </button>
+            </div>
+
+            <div class="wallet-select-box">
+              <div class="wallet-select-left">
+                <span class="dot" id="wallet1Dot" style="background: var(--blue-80);"></span>
+                <select id="wallet1Select" class="wallet-native-select" aria-label="Pilih sumber kantong">
+                  <option value="BCA Utama" data-balance="Rp 2.450.000" data-color="#154C93">BCA Utama</option>
+                  <option value="Jago Utama" data-balance="Rp 1.250.000" data-color="#DBAD1B">Jago Utama</option>
+                  <option value="Jago Entertain" data-balance="Rp 300.000" data-color="#4338CA">Jago Entertain</option>
+                  <option value="Mandiri" data-balance="Rp 450.000" data-color="#FFD025">Mandiri</option>
+                  <option value="Superbank & Cash" data-balance="Rp 1.600.000" data-color="#23C16B">Superbank & Cash</option>
+                </select>
+              </div>
+              <span id="wallet1Balance" class="text-body-sm tabular">Saldo: Rp 2.450.000</span>
+            </div>
+
+            <!-- Split 2 Kantong Panel -->
+            <div id="splitPanel" class="split-panel">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span class="text-title-sm" style="color: var(--brand-80);">Nominal Kantong 1</span>
+                <span id="splitRemain" class="text-title-sm tabular" style="color: var(--brand-80);">Sisa Kantong 2: Rp 20.000</span>
+              </div>
+              <input id="splitAmount1" class="split-input tabular" type="text" inputmode="numeric" value="25.000">
+              <select id="wallet2Select" class="split-input" aria-label="Pilih kantong ke-2">
+                <option value="Jago Utama">Kantong 2: Jago Utama (Rp 1.250.000)</option>
+                <option value="Mandiri">Kantong 2: Mandiri (Rp 450.000)</option>
+                <option value="Superbank & Cash">Kantong 2: Superbank & Cash (Rp 1.600.000)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Status Pembayaran -->
+          <div class="field-group">
+            <label class="text-title-md">Status Pembayaran</label>
+            <div class="status-row" id="statusGroup">
+              <button type="button" class="status-btn active" data-status="Lunas">Lunas ✓</button>
+              <button type="button" class="status-btn" data-status="Sebagian">Sebagian</button>
+              <button type="button" class="status-btn" data-status="Belom">Belom</button>
+            </div>
+          </div>
+
+          <!-- Talangan -->
+          <div class="talangan-card">
+            <div class="talangan-row">
+              <span class="text-title-md" style="color: var(--yellow-90);">Talangan (Ganti bulan depan)</span>
+              <button id="talanganBtn" type="button" class="talangan-pill-btn">Off</button>
+            </div>
+            <div id="talanganExtra" style="display: none; flex-direction: column; gap: var(--space-2);">
+              <select id="replaceWallet" class="split-input" style="border-color: var(--yellow-40);" aria-label="Rekening pengganti">
+                <option value="BCA Utama">Rekening Pengganti: BCA Utama</option>
+                <option value="Jago Utama">Rekening Pengganti: Jago Utama</option>
+              </select>
+              <span class="text-body-sm" style="color: var(--yellow-90);">
+                Otomatis masuk pos Hutang pada budgeting siklus berikutnya.
+              </span>
+            </div>
+          </div>
+
+          <!-- Primary CTA -->
+          <button id="saveBtn" type="button" class="cta-save">Simpan Transaksi</button>
+        </section>
+      </div>
+
+      <div id="toast" class="toast"></div>
+    </div>
+  </div>
+
+  <script>
+    let selectedCat = 'Makan';
+    let selectedStatus = 'Lunas';
+    let isSplit = false;
+    let isTalangan = false;
+
+    const amountInput = document.getElementById('amountInput');
+    const splitAmount1 = document.getElementById('splitAmount1');
+    const wallet1Select = document.getElementById('wallet1Select');
+
+    function parseNum(str) {
+      return parseInt(String(str).replace(/\D/g, ''), 10) || 0;
+    }
+
+    function formatIdr(num) {
+      return num.toLocaleString('id-ID');
+    }
+
+    function updateSplitRemain() {
+      const total = parseNum(amountInput.value);
+      const part1 = parseNum(splitAmount1.value);
+      const remain = Math.max(0, total - part1);
+      document.getElementById('splitRemain').textContent = `Sisa Kantong 2: Rp ${formatIdr(remain)}`;
+    }
+
+    amountInput.addEventListener('input', () => {
+      const val = parseNum(amountInput.value);
+      amountInput.value = val ? formatIdr(val) : '';
+      updateSplitRemain();
+    });
+
+    splitAmount1.addEventListener('input', () => {
+      const val = parseNum(splitAmount1.value);
+      splitAmount1.value = val ? formatIdr(val) : '';
+      updateSplitRemain();
+    });
+
+    wallet1Select.addEventListener('change', () => {
+      const opt = wallet1Select.options[wallet1Select.selectedIndex];
+      document.getElementById('wallet1Balance').textContent = `Saldo: ${opt.getAttribute('data-balance')}`;
+      document.getElementById('wallet1Dot').style.background = opt.getAttribute('data-color');
+    });
+
+    // Category chips
+    document.querySelectorAll('#categoryChips .cat-chip').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        document.querySelectorAll('#categoryChips .cat-chip').forEach((c) => {
+          c.classList.remove('active');
+          c.textContent = c.getAttribute('data-cat');
+        });
+        chip.classList.add('active');
+        selectedCat = chip.getAttribute('data-cat');
+        chip.textContent = `${selectedCat} ✓`;
+      });
+    });
+
+    // Split toggle
+    document.getElementById('splitToggleBtn').addEventListener('click', () => {
+      isSplit = !isSplit;
+      document.getElementById('splitPanel').classList.toggle('open', isSplit);
+      document.getElementById('splitToggleBtn').textContent = isSplit ? '− Batal Split' : '+ Split 2 Kantong';
+      updateSplitRemain();
+    });
+
+    // Status buttons
+    document.querySelectorAll('#statusGroup .status-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#statusGroup .status-btn').forEach((b) => {
+          b.classList.remove('active');
+          b.textContent = b.getAttribute('data-status');
+        });
+        btn.classList.add('active');
+        selectedStatus = btn.getAttribute('data-status');
+        btn.textContent = `${selectedStatus} ✓`;
+      });
+    });
+
+    // Talangan toggle
+    document.getElementById('talanganBtn').addEventListener('click', (e) => {
+      isTalangan = !isTalangan;
+      e.currentTarget.classList.toggle('on', isTalangan);
+      e.currentTarget.textContent = isTalangan ? 'On' : 'Off';
+      document.getElementById('talanganExtra').style.display = isTalangan ? 'flex' : 'none';
+    });
+
+    // Reset
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      amountInput.value = '0';
+      document.getElementById('noteInput').value = '';
+      updateSplitRemain();
+      showToast('Form direset');
+    });
+
+    // Save
+    document.getElementById('saveBtn').addEventListener('click', () => {
+      const total = parseNum(amountInput.value);
+      if (total <= 0) {
+        showToast('Masukkan nominal terlebih dahulu');
+        return;
+      }
+      const w1 = wallet1Select.value;
+      const w2 = document.getElementById('wallet2Select').value;
+      const kantong = isSplit ? `${w1} + ${w2}` : w1;
+      const talangan = isTalangan ? ` • Talangan (${document.getElementById('replaceWallet').value})` : '';
+      showToast(`Tersimpan: Rp ${formatIdr(total)} (${selectedCat}) • ${kantong} [${selectedStatus}]${talangan}`);
+    });
+
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 3000);
+    }
+  </script>
+</body>
+</html>
