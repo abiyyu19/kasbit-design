@@ -1,0 +1,30 @@
+name: Deploy Kasbit Design
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: kasbit-design-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Sync Static Files to Home Server
+    if: github.ref == 'refs/heads/main'
+    runs-on: [self-hosted, linux, x64]
+    steps:
+      - name: Pull latest main into web root
+        run: |
+          set -euo pipefail
+          cd /home/mbee/project/bitterbuilt/kasbit/kasbit-design
+          git fetch origin main
+          git pull --ff-only origin main
+          test -f index.html
+
+      - name: Post-deploy Nginx health check
+        run: |
+          set -euo pipefail
+          curl -fsSI -H "Host: design-kasbit.bitterbuilt.my.id" http://127.0.0.1:8080/ | grep -q "200 OK"
+          echo "Local Nginx virtual host design-kasbit.bitterbuilt.my.id responded 200 OK."
