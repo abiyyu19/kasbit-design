@@ -16,7 +16,7 @@ Referensi **aset spesifik Kasbit** (`moDlz1gQAzIfWD2WTWmFLR`, team `Bitterbuilt`
   - `🧩 Components` (`5:2`) — Library utama & `Live Instances Preview`
   - `📐 Global Specs & Component Rules` (`174:2`) — **6/6 Global Specs aktif** (Board `174:3`, 79 live instances: `Spec 01–06`) & companion docs di `figma/specs/`
   - `📱 01 · Dashboard & Siklus` (`1:213`)
-  - `📱 02 · Wallets & Kantong` (`52:110`) — *Main + Branch Flows + Spec Perilaku Dev* (board `122:788`, **18 Baris Alur · 56 layar · 18 Spec Card + 1 Module Spec Banner `178:8463` · 71 hyperlink internal**)
+  - `📱 02 · Wallets & Kantong` (`52:110`) — *Overview & Index `122:788` + **7 Figma Section (Main + Branch disatukan, Grid 2 Kolom)** · 19 Baris Alur · 62 layar · 18 Spec Card + 1 Matriks 6 Arah + 1 Module Spec Banner `178:8463` · 80 hyperlink internal*
   - `📱 03 · Quick Add Transaksi` (`52:111`)
   - `📱 04 · Budgeting & Distribusi` (`68:83`) — *Componentized* (showcase `79:2078`)
 
@@ -86,7 +86,7 @@ Referensi **aset spesifik Kasbit** (`moDlz1gQAzIfWD2WTWmFLR`, team `Bitterbuilt`
 | 16 | `DistributionCard` | `79:950` | 2 varian (`State`) · `Step#79:130`, `Title#79:133`, `Breakdown#79:136`, `Impact#79:139`, `Amount#79:142` |
 | 17 | `CalculatorKey` | `79:999` | 5 varian (`Tone`) · `Label#79:145` |
 | 18 | `CalculatorNumpad` | `79:1167` | 2 varian (`Mode`) · `Expression#79:151`, `Result#79:154` |
-| 19 | `TopAppBar` | `107:429` | 6 varian (`HasSubtitle`, `Trailing=None/Chip/Action`) · `Title#107:0`, `Subtitle#107:7`, `Trailing Label#112:9` (borderless transparan, teks putih) |
+| 19 | `TopAppBar` | `107:429` | 6 varian (`HasSubtitle`, `Trailing=None/Chip/Action`) · `Title#107:0`, `Subtitle#107:7`, `Trailing Label#112:9`, `Show Back#212:0` (borderless transparan, teks putih, chevron vector) |
 | 20 | `ImmersiveButton` | `112:778` | 4 varian (`Style=SolidWhite/Glass`, `Size=Medium/Small`) · `Label#112:16` (`radius/full` pill, khusus Immersive Top Canvas) |
 | 21 | `InfoBanner` | `120:417` | 3 varian (`Tone=Info/Warning/Success`) · `Title#120:0`, `Body#120:4` (`radius/lg` 16dp) |
 | 22 | `EmptyState` | `132:454` | 4 varian (`Size=Full/Compact`, `Tone=Neutral/Error`) · `Title#132:0`, `Description#132:5`, `Action Label#132:10`, `Show Action#132:15` |
@@ -105,4 +105,4 @@ Referensi **aset spesifik Kasbit** (`moDlz1gQAzIfWD2WTWmFLR`, team `Bitterbuilt`
 - **Batas Domain Modul**: **Wallets** khusus aset pribadi (`Tracked`, `Untracked/Jatah`, `Vault`); **Hutang, Cicilan, & Kewajiban** dipisah ke modul sendiri.
 - **Tag 1 Pintu & Subtitle Wallets**: 3 Tag `Tracked` (`Operasional | Utama | Gaji`) diatur 1 pintu di Wallets (Budgeting hanya membaca tag `Gaji`); badge semua `Untracked` seragam **`Jatah`**; subtitle `WalletRow` dari `Catatan Singkat` (opsional, maks. 40 kar) atau *Smart Fallback* resmi tanpa mengulang `"· Tracked"` / `"· Untracked"`.
 - **Saldo Endapan & Biaya Admin**: `Saldo Endapan` opsional khusus `Tracked` (`Saldo Tersedia = max(0, Saldo - Endapan)`); Biaya Admin minimalis tanpa label jalur transfer (`"Gratis Rp 0"` / `"Rp X"`) + split record kategori `Biaya Admin` via `transfer_id` untuk Undo atomik.
-- **Pedoman Flow Page**: `📱 02 · Wallets & Kantong` (`52:110`, board `122:788`, 18 baris alur · 56 layar · 71 hyperlink internal).
+- **Pedoman Flow Page**: `📱 02 · Wallets & Kantong` (`52:110`, Overview & Index `122:788` + 7 Section Grid 2 Kolom, 19 baris alur · 62 layar · 80 hyperlink internal).

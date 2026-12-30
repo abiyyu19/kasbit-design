@@ -28,7 +28,7 @@ Aturan lengkap & guardrail teknis hidup di [AGENTS.md](./AGENTS.md), [SKILL.md](
 | `🧩 Components` | Aktif | 31 `COMPONENT_SET` (`01 · KasbitButton` – `26 · PickerOptionRow`) |
 | `📐 Global Specs & Component Rules` | Aktif (6/6) | Aturan perilaku global per komponen/pola (`Spec 01–06` — lihat [figma/specs/README.md](./figma/specs/README.md)) |
 | `📱 01 · Dashboard & Siklus` | Pending Audit | Dashboard siklus gajian & ringkasan cashflow |
-| `📱 02 · Wallets & Kantong` | Main + Branch + Spec Dev | 18 Baris Alur · 56 layar + 1 Global Spec + 18 kartu Spec & Perilaku (DRY Ref ke `Spec 01–06`) |
+| `📱 02 · Wallets & Kantong` | 7 Section (Main + Branch) | Overview & Index + 7 Section Grid 2 Kolom · 19 Baris Alur · 62 layar + DRY Ref ke `Spec 01–06` |
 | `📱 03 · Quick Add Transaksi` | Pending Audit | Bottom sheet tambah transaksi cepat |
 | `📱 04 · Budgeting & Distribusi` | Componentized | Alokasi, Checklist Hari Gajian, Pantau, Kalkulator Nominal |
 
