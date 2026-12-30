@@ -16,7 +16,7 @@ Referensi **aset spesifik Kasbit** (`moDlz1gQAzIfWD2WTWmFLR`, team `Bitterbuilt`
   - `🧩 Components` (`5:2`) — Library utama & `Live Instances Preview`
   - `📐 Global Specs & Component Rules` (`174:2`) — **6/6 Global Specs aktif** (Board `174:3`, 79 live instances: `Spec 01–06`) & companion docs di `figma/specs/`
   - `📱 01 · Dashboard & Siklus` (`1:213`)
-  - `📱 02 · Wallets & Kantong` (`52:110`) — *Overview & Index `122:788` + **7 Figma Section (Main + Branch disatukan, Grid 2 Kolom)** · 19 Baris Alur · 62 layar · 18 Spec Card + 1 Matriks 6 Arah + 1 Module Spec Banner `178:8463` · 80 hyperlink internal*
+  - `📱 02 · Wallets & Kantong` (`52:110`) — *Overview & Index `122:788` + **7 Figma Section (Main + Branch disatukan, Grid 2 Kolom)** · 20 Baris Alur · 64 layar · 19 Spec Card + 1 Matriks 6 Arah + 1 Module Spec Banner `178:8463` · 82 hyperlink internal*
   - `📱 03 · Quick Add Transaksi` (`52:111`)
   - `📱 04 · Budgeting & Distribusi` (`68:83`) — *Componentized* (showcase `79:2078`)
 
@@ -105,4 +105,4 @@ Referensi **aset spesifik Kasbit** (`moDlz1gQAzIfWD2WTWmFLR`, team `Bitterbuilt`
 - **Batas Domain Modul**: **Wallets** khusus aset pribadi (`Tracked`, `Untracked/Jatah`, `Vault`); **Hutang, Cicilan, & Kewajiban** dipisah ke modul sendiri.
 - **Tag 1 Pintu & Subtitle Wallets**: 3 Tag `Tracked` (`Operasional | Utama | Gaji`) diatur 1 pintu di Wallets (Budgeting hanya membaca tag `Gaji`); badge semua `Untracked` seragam **`Jatah`**; subtitle `WalletRow` dari `Catatan Singkat` (opsional, maks. 40 kar) atau *Smart Fallback* resmi tanpa mengulang `"· Tracked"` / `"· Untracked"`.
 - **Saldo Endapan & Biaya Admin**: `Saldo Endapan` opsional khusus `Tracked` (`Saldo Tersedia = max(0, Saldo - Endapan)`); Biaya Admin minimalis tanpa label jalur transfer (`"Gratis Rp 0"` / `"Rp X"`) + split record kategori `Biaya Admin` via `transfer_id` untuk Undo atomik.
-- **Pedoman Flow Page**: `📱 02 · Wallets & Kantong` (`52:110`, Overview & Index `122:788` + 7 Section Grid 2 Kolom, 19 baris alur · 62 layar · 80 hyperlink internal).
+- **Pedoman Flow Page**: `📱 02 · Wallets & Kantong` (`52:110`, Overview & Index `122:788` + 7 Section Grid 2 Kolom, 20 baris alur · 64 layar · 82 hyperlink internal).
