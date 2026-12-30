@@ -21,7 +21,7 @@ jobs:
           cd /home/mbee/project/bitterbuilt/kasbit/kasbit-design
           git fetch origin main
           git pull --ff-only origin main
-          test -f index.html
+          test -f web/index.html
 
       - name: Post-deploy Nginx health check
         run: |
